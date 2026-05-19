@@ -3,20 +3,25 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: API specification for Vertix — Noleggio Auto Mensile
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: cars
+    description: Car catalog operations
+  - name: quotes
+    description: Quote/request operations
+  - name: stats
+    description: Summary stats
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +29,111 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /cars:
+    get:
+      operationId: listCars
+      tags: [cars]
+      summary: List all cars
+      parameters:
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of cars
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Car"
+
+  /cars/{id}:
+    get:
+      operationId: getCar
+      tags: [cars]
+      summary: Get a single car by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Car details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Car"
+        "404":
+          description: Car not found
+
+  /cars/featured:
+    get:
+      operationId: getFeaturedCars
+      tags: [cars]
+      summary: Get featured/highlighted cars for the homepage
+      responses:
+        "200":
+          description: Featured cars
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Car"
+
+  /quotes:
+    get:
+      operationId: listQuotes
+      tags: [quotes]
+      summary: List all quote requests
+      responses:
+        "200":
+          description: List of quote requests
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Quote"
+    post:
+      operationId: createQuote
+      tags: [quotes]
+      summary: Submit a new quote/info request
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/QuoteInput"
+      responses:
+        "201":
+          description: Quote created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Quote"
+        "400":
+          description: Invalid input
+
+  /stats/summary:
+    get:
+      operationId: getStatsSummary
+      tags: [stats]
+      summary: Get site summary stats (total cars, total quotes, categories count)
+      responses:
+        "200":
+          description: Summary statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatsSummary"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +144,94 @@ components:
       required:
         - status
 
+    Car:
+      type: object
+      required: [id, name, category, pricePerMonth, description, available]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        brand:
+          type: string
+        model:
+          type: string
+        category:
+          type: string
+          description: "city_car | berlina | suv | minivan"
+        pricePerMonth:
+          type: number
+        description:
+          type: string
+        features:
+          type: array
+          items:
+            type: string
+        imageUrl:
+          type: ["string", "null"]
+        available:
+          type: boolean
+        featured:
+          type: boolean
+
+    QuoteInput:
+      type: object
+      required: [firstName, lastName, email, phone, carCategory, message]
+      properties:
+        firstName:
+          type: string
+          minLength: 1
+        lastName:
+          type: string
+          minLength: 1
+        email:
+          type: string
+          format: email
+        phone:
+          type: string
+        carCategory:
+          type: string
+        carId:
+          type: ["integer", "null"]
+        message:
+          type: string
+
+    Quote:
+      type: object
+      required: [id, firstName, lastName, email, phone, carCategory, message, createdAt, status]
+      properties:
+        id:
+          type: integer
+        firstName:
+          type: string
+        lastName:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        carCategory:
+          type: string
+        carId:
+          type: ["integer", "null"]
+        message:
+          type: string
+        status:
+          type: string
+          description: "pending | contacted | closed"
+        createdAt:
+          type: string
+          format: date-time
+
+    StatsSummary:
+      type: object
+      required: [totalCars, totalQuotes, categories, availableCars]
+      properties:
+        totalCars:
+          type: integer
+        totalQuotes:
+          type: integer
+        availableCars:
+          type: integer
+        categories:
+          type: integer
