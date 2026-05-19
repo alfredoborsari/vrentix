@@ -64,15 +64,15 @@ export default function Footer() {
             <ul className="space-y-3">
               <li className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Phone size={14} className="text-primary shrink-0" />
-                +39 000 000 0000
+                +39 375 822 2849
               </li>
               <li className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Mail size={14} className="text-primary shrink-0" />
-                placeholder@vertix.it
+                vertix@vertixsrl.it
               </li>
               <li className="flex items-start gap-2 text-sm text-muted-foreground">
                 <MapPin size={14} className="text-primary shrink-0 mt-0.5" />
-                Via Roma 1, 20100 Milano
+                Via Largo Marco Gerra 3, 42124 Reggio Emilia
               </li>
             </ul>
           </div>

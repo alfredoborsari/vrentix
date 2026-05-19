@@ -125,7 +125,7 @@ export default function CarDetail() {
                 Richiedi Preventivo <ArrowRight size={16} />
               </Link>
               <a
-                href="tel:+390000000000"
+                href="tel:+393758222849"
                 className="flex items-center justify-center gap-2 px-6 py-3 border border-border text-foreground font-semibold text-sm hover:bg-secondary transition-colors"
                 data-testid="button-call"
               >
@@ -136,8 +136,8 @@ export default function CarDetail() {
             {/* Quick contact */}
             <p className="mt-4 text-xs text-muted-foreground text-center sm:text-left">
               Oppure scrivi a{" "}
-              <a href="mailto:placeholder@vertix.it" className="text-primary hover:underline" data-testid="link-email-contact">
-                placeholder@vertix.it
+              <a href="mailto:vertix@vertixsrl.it" className="text-primary hover:underline" data-testid="link-email-contact">
+                vertix@vertixsrl.it
               </a>
             </p>
           </motion.div>
