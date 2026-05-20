@@ -27,9 +27,8 @@ export default function Home() {
                 Noleggio a Lungo Termine
               </motion.div>
               <motion.h1 custom={1} variants={fadeUp} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
-                La mobilità{" "}
-                <span className="text-primary">flessibile</span>{" "}
-                pensata per te
+                L'auto giusta,{" "}
+                <span className="text-primary">senza pensieri</span>
               </motion.h1>
               <motion.p custom={2} variants={fadeUp} className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-lg">
                 Soluzioni di noleggio a lungo termine per privati e professionisti. Canone tutto incluso: assicurazione, manutenzione e soccorso stradale.
