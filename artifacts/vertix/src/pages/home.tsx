@@ -71,39 +71,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* STATS BANNER */}
-      <section className="border-y border-border bg-card">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          {statsLoading ? (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-16 bg-secondary animate-pulse" />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6" data-testid="stats-banner">
-              {[
-                { value: stats?.totalCars ?? 0, label: "Auto disponibili" },
-                { value: stats?.categories ?? 0, label: "Categorie" },
-                { value: `${stats?.availableCars ?? 0}`, label: "Pronte alla guida" },
-                { value: `${stats?.totalQuotes ?? 0}+`, label: "Preventivi inviati" },
-              ].map(({ value, label }, i) => (
-                <motion.div
-                  key={label}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.08 }}
-                  className="text-center"
-                >
-                  <div className="text-3xl font-extrabold text-primary" data-testid={`stat-value-${i}`}>{value}</div>
-                  <div className="text-xs text-muted-foreground mt-1 uppercase tracking-wide">{label}</div>
-                </motion.div>
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
       {/* PROMOZIONI DEL MESE */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
