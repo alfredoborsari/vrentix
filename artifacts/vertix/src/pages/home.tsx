@@ -34,17 +34,17 @@ export default function Home() {
               <motion.p custom={2} variants={fadeUp} className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-lg">
                 Soluzioni di noleggio a lungo termine per privati e professionisti. Canone tutto incluso: assicurazione, manutenzione e soccorso stradale.
               </motion.p>
-              <motion.div custom={3} variants={fadeUp} className="mt-8 flex gap-3">
+              <motion.div custom={3} variants={fadeUp} className="mt-8 flex flex-col gap-3">
                 <Link
                   href="/catalogo"
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-3 bg-primary text-white font-bold uppercase tracking-wide text-sm hover:bg-primary/90 transition-colors"
+                  className="flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-bold uppercase tracking-wide text-sm hover:bg-primary/90 transition-colors"
                   data-testid="button-hero-catalog"
                 >
                   Scopri il catalogo <ArrowRight size={16} />
                 </Link>
                 <Link
                   href="/contatti"
-                  className="flex-1 flex items-center justify-center gap-2 px-4 py-3 border border-border text-foreground font-semibold uppercase tracking-wide text-sm hover:bg-secondary transition-colors"
+                  className="flex items-center justify-center gap-2 px-6 py-3 border border-border text-foreground font-semibold uppercase tracking-wide text-sm hover:bg-secondary transition-colors"
                   data-testid="button-hero-quote"
                 >
                   Richiedi preventivo
