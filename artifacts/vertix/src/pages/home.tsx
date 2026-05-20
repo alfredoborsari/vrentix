@@ -3,7 +3,7 @@ import { ArrowRight, Shield, Clock, ChevronRight, Star, Wrench, Car } from "luci
 import { motion } from "framer-motion";
 import { useGetFeaturedCars, useGetStatsSummary } from "@workspace/api-client-react";
 import CarCard from "@/components/CarCard";
-import heroImage from "@assets/ChatGPT_Image_20_mag_2026,_16_25_51_1779287171150.png";
+import heroImage from "@assets/ChatGPT_Image_20_mag_2026,_23_17_00_1779311833889.png";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
