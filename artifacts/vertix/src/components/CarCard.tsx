@@ -38,9 +38,9 @@ const categoryColors: Record<string, string> = {
 };
 
 const promoColors: Record<string, string> = {
-  chtec: "bg-emerald-500/15 text-emerald-400 border-emerald-500/30",
-  privati: "bg-amber-500/15 text-amber-400 border-amber-500/30",
-  segmenti: "bg-sky-500/15 text-sky-400 border-sky-500/30",
+  chtec: "bg-emerald-600 text-white border-emerald-700",
+  privati: "bg-amber-500 text-white border-amber-600",
+  segmenti: "bg-sky-600 text-white border-sky-700",
 };
 
 const promoLabels: Record<string, string> = {
