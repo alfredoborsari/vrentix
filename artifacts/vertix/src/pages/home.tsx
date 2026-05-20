@@ -22,8 +22,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center py-16 lg:py-24">
             <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.1 } } }}>
-              <motion.div custom={0} variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/8 text-primary text-xs font-semibold uppercase tracking-widest mb-6">
-                <span className="w-1.5 h-1.5 bg-primary rounded-full" />
+              <motion.div custom={0} variants={fadeUp} className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/50 bg-primary/15 text-primary text-sm font-bold uppercase tracking-wider mb-6 shadow-md shadow-primary/20">
+                <span className="w-2 h-2 bg-primary rounded-full" />
                 Noleggio a Lungo Termine
               </motion.div>
               <motion.h1 custom={1} variants={fadeUp} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
