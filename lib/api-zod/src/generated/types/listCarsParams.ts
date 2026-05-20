@@ -8,4 +8,5 @@
 
 export type ListCarsParams = {
 category?: string;
+promoTag?: string;
 };

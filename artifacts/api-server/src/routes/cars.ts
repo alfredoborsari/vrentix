@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { db, carsTable } from "@workspace/db";
-import { eq } from "drizzle-orm";
+import { eq, and } from "drizzle-orm";
 import { ListCarsQueryParams, GetCarParams } from "@workspace/api-zod";
 
 const router = Router();
@@ -22,17 +22,16 @@ router.get("/cars", async (req, res) => {
   try {
     const parsed = ListCarsQueryParams.safeParse(req.query);
     const category = parsed.success ? parsed.data.category : undefined;
+    const promoTag = parsed.success ? (parsed.data as Record<string, unknown>).promoTag as string | undefined : undefined;
 
-    if (category) {
-      const cars = await db
-        .select()
-        .from(carsTable)
-        .where(eq(carsTable.category, category));
-      res.json(cars);
-      return;
-    }
+    const conditions = [];
+    if (category) conditions.push(eq(carsTable.category, category));
+    if (promoTag) conditions.push(eq(carsTable.promoTag, promoTag));
 
-    const cars = await db.select().from(carsTable);
+    const cars = conditions.length > 0
+      ? await db.select().from(carsTable).where(conditions.length === 1 ? conditions[0] : and(...conditions))
+      : await db.select().from(carsTable);
+
     res.json(cars);
   } catch (err) {
     req.log.error({ err }, "Failed to fetch cars");

@@ -20,7 +20,8 @@ export const HealthCheckResponse = zod.object({
  * @summary List all cars
  */
 export const ListCarsQueryParams = zod.object({
-  "category": zod.coerce.string().optional()
+  "category": zod.coerce.string().optional(),
+  "promoTag": zod.coerce.string().optional()
 })
 
 export const ListCarsResponseItem = zod.object({
@@ -34,7 +35,14 @@ export const ListCarsResponseItem = zod.object({
   "features": zod.array(zod.string()).optional(),
   "imageUrl": zod.string().nullish(),
   "available": zod.boolean(),
-  "featured": zod.boolean().optional()
+  "featured": zod.boolean().optional(),
+  "durationMonths": zod.number().nullish(),
+  "kmTotal": zod.number().nullish(),
+  "anticipo": zod.number().describe('Anticipo in euro. 0 = anticipo zero.'),
+  "ivaIncluded": zod.boolean().describe('true = IVA inclusa nel canone'),
+  "promoTag": zod.string().nullish().describe('hictec | privati | segmenti'),
+  "fuelType": zod.string().nullish().describe('benzina | ibrido | mild_hybrid | elettrico'),
+  "availableFrom": zod.string().nullish().describe('Data disponibilità es. OTTOBRE 2026')
 })
 export const ListCarsResponse = zod.array(ListCarsResponseItem)
 
@@ -57,7 +65,14 @@ export const GetCarResponse = zod.object({
   "features": zod.array(zod.string()).optional(),
   "imageUrl": zod.string().nullish(),
   "available": zod.boolean(),
-  "featured": zod.boolean().optional()
+  "featured": zod.boolean().optional(),
+  "durationMonths": zod.number().nullish(),
+  "kmTotal": zod.number().nullish(),
+  "anticipo": zod.number().describe('Anticipo in euro. 0 = anticipo zero.'),
+  "ivaIncluded": zod.boolean().describe('true = IVA inclusa nel canone'),
+  "promoTag": zod.string().nullish().describe('hictec | privati | segmenti'),
+  "fuelType": zod.string().nullish().describe('benzina | ibrido | mild_hybrid | elettrico'),
+  "availableFrom": zod.string().nullish().describe('Data disponibilità es. OTTOBRE 2026')
 })
 
 
@@ -75,7 +90,14 @@ export const GetFeaturedCarsResponseItem = zod.object({
   "features": zod.array(zod.string()).optional(),
   "imageUrl": zod.string().nullish(),
   "available": zod.boolean(),
-  "featured": zod.boolean().optional()
+  "featured": zod.boolean().optional(),
+  "durationMonths": zod.number().nullish(),
+  "kmTotal": zod.number().nullish(),
+  "anticipo": zod.number().describe('Anticipo in euro. 0 = anticipo zero.'),
+  "ivaIncluded": zod.boolean().describe('true = IVA inclusa nel canone'),
+  "promoTag": zod.string().nullish().describe('hictec | privati | segmenti'),
+  "fuelType": zod.string().nullish().describe('benzina | ibrido | mild_hybrid | elettrico'),
+  "availableFrom": zod.string().nullish().describe('Data disponibilità es. OTTOBRE 2026')
 })
 export const GetFeaturedCarsResponse = zod.array(GetFeaturedCarsResponseItem)
 

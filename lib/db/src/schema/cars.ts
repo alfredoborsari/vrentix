@@ -14,6 +14,13 @@ export const carsTable = pgTable("cars", {
   imageUrl: text("image_url"),
   available: boolean("available").notNull().default(true),
   featured: boolean("featured").notNull().default(false),
+  durationMonths: integer("duration_months"),
+  kmTotal: integer("km_total"),
+  anticipo: real("anticipo").notNull().default(0),
+  ivaIncluded: boolean("iva_included").notNull().default(false),
+  promoTag: text("promo_tag"),
+  fuelType: text("fuel_type"),
+  availableFrom: text("available_from"),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

@@ -1,5 +1,5 @@
 import { Link } from "wouter";
-import { ArrowRight, Euro, RefreshCw, User, Shield, Clock, ChevronRight } from "lucide-react";
+import { ArrowRight, Shield, Clock, ChevronRight, Star, Wrench, Car } from "lucide-react";
 import { motion } from "framer-motion";
 import { useGetFeaturedCars, useGetStatsSummary } from "@workspace/api-client-react";
 import CarCard from "@/components/CarCard";
@@ -24,7 +24,7 @@ export default function Home() {
             <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.1 } } }}>
               <motion.div custom={0} variants={fadeUp} className="inline-flex items-center gap-2 px-3 py-1 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-widest mb-6">
                 <span className="w-1.5 h-1.5 bg-primary rounded-full" />
-                Noleggio Auto Mensile
+                Noleggio a Lungo Termine
               </motion.div>
               <motion.h1 custom={1} variants={fadeUp} className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">
                 La mobilità{" "}
@@ -32,7 +32,7 @@ export default function Home() {
                 pensata per te
               </motion.h1>
               <motion.p custom={2} variants={fadeUp} className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-lg">
-                Nessun anticipo, nessun vincolo a lungo termine. Noleggia l'auto che vuoi a partire da <strong className="text-foreground">200€ al mese + IVA</strong> con assicurazione inclusa.
+                Soluzioni di noleggio a lungo termine per privati e professionisti. Canone tutto incluso: assicurazione, manutenzione e soccorso stradale.
               </motion.p>
               <motion.div custom={3} variants={fadeUp} className="mt-8 flex flex-wrap gap-4">
                 <Link
@@ -50,11 +50,11 @@ export default function Home() {
                   Richiedi preventivo
                 </Link>
               </motion.div>
-              <motion.div custom={4} variants={fadeUp} className="mt-10 flex gap-6">
+              <motion.div custom={4} variants={fadeUp} className="mt-10 flex flex-wrap gap-6">
                 {[
-                  { icon: Euro, label: "Da 200€/mese" },
-                  { icon: RefreshCw, label: "Formula flessibile" },
+                  { icon: Star, label: "Anticipo zero disponibile" },
                   { icon: Shield, label: "Assicurazione inclusa" },
+                  { icon: Clock, label: "Treno pneumatici incluso" },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-center gap-2 text-sm text-muted-foreground">
                     <Icon size={15} className="text-primary" />
@@ -116,8 +116,129 @@ export default function Home() {
         </div>
       </section>
 
-      {/* VALUE PROPS */}
+      {/* PROMOZIONI DEL MESE */}
       <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="mb-12"
+          >
+            <div className="inline-flex items-center gap-2 px-3 py-1 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-widest mb-4">
+              <span className="w-1.5 h-1.5 bg-primary rounded-full" />
+              Promozioni del mese
+            </div>
+            <h2 className="text-3xl font-extrabold tracking-tight">Le offerte attive ora</h2>
+            <p className="mt-2 text-muted-foreground">Due formule pensate per esigenze diverse. Scegli quella giusta per te.</p>
+          </motion.div>
+
+          <div className="grid lg:grid-cols-2 gap-6">
+            {/* Promo HiTec */}
+            <motion.div
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="border border-emerald-500/30 bg-card p-8"
+            >
+              <div className="flex items-start justify-between mb-6">
+                <div>
+                  <span className="inline-block px-3 py-1 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-widest mb-3">
+                    Promo HiTec
+                  </span>
+                  <h3 className="text-2xl font-extrabold">Anticipo Zero</h3>
+                  <p className="text-muted-foreground text-sm mt-1">60 mesi · 12.000 km/anno · IVA esclusa</p>
+                </div>
+                <Wrench size={32} className="text-emerald-500/40 shrink-0" />
+              </div>
+
+              <div className="space-y-3 mb-6">
+                {[
+                  { name: "Fiat Pandina Mild Hybrid", fuel: "Mild Hybrid", price: 245 },
+                  { name: "Kia Picanto", fuel: "Benzina", price: 250 },
+                  { name: "Citroën C3 Turbo 100cv", fuel: "Benzina", price: 290 },
+                ].map((car) => (
+                  <div key={car.name} className="flex items-center justify-between py-3 border-b border-border/50">
+                    <div>
+                      <span className="font-semibold text-sm">{car.name}</span>
+                      <span className="ml-2 text-xs text-muted-foreground">{car.fuel}</span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-primary font-extrabold">{car.price}€</span>
+                      <span className="text-xs text-muted-foreground">/mese + IVA</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2 mb-6">
+                <span className="w-2 h-2 bg-emerald-400 rounded-full" />
+                <span className="text-sm font-semibold text-emerald-400">Anticipo zero su tutte le vetture</span>
+              </div>
+
+              <Link
+                href="/prezzi"
+                className="flex items-center justify-center gap-2 w-full py-3 border border-emerald-500/40 text-emerald-400 text-sm font-bold uppercase tracking-wide hover:bg-emerald-500/10 transition-colors"
+              >
+                Scopri la Promo HiTec <ArrowRight size={14} />
+              </Link>
+            </motion.div>
+
+            {/* Promo Privati */}
+            <motion.div
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              className="border border-amber-500/30 bg-card p-8"
+            >
+              <div className="flex items-start justify-between mb-6">
+                <div>
+                  <span className="inline-block px-3 py-1 bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold uppercase tracking-widest mb-3">
+                    Promo Privati
+                  </span>
+                  <h3 className="text-2xl font-extrabold">Treno Pneumatici Incluso</h3>
+                  <p className="text-muted-foreground text-sm mt-1">48 mesi · 120.000 km totali · IVA inclusa</p>
+                </div>
+                <Car size={32} className="text-amber-500/40 shrink-0" />
+              </div>
+
+              <div className="space-y-3 mb-6">
+                {[
+                  { name: "Toyota Aygo X Full Hybrid", fuel: "Full Hybrid", price: 340 },
+                  { name: "Škoda Kamiq DSG", fuel: "Benzina", price: 399 },
+                  { name: "Nissan Juke Hybrid", fuel: "Full Hybrid", price: 475 },
+                ].map((car) => (
+                  <div key={car.name} className="flex items-center justify-between py-3 border-b border-border/50">
+                    <div>
+                      <span className="font-semibold text-sm">{car.name}</span>
+                      <span className="ml-2 text-xs text-muted-foreground">{car.fuel}</span>
+                    </div>
+                    <div className="text-right">
+                      <span className="text-primary font-extrabold">{car.price}€</span>
+                      <span className="text-xs text-muted-foreground">/mese IVA incl.</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center gap-2 mb-6">
+                <span className="w-2 h-2 bg-amber-400 rounded-full" />
+                <span className="text-sm font-semibold text-amber-400">Anticipo 3.000€ IVA inclusa · Pneumatici inclusi</span>
+              </div>
+
+              <Link
+                href="/prezzi"
+                className="flex items-center justify-center gap-2 w-full py-3 border border-amber-500/40 text-amber-400 text-sm font-bold uppercase tracking-wide hover:bg-amber-500/10 transition-colors"
+              >
+                Scopri la Promo Privati <ArrowRight size={14} />
+              </Link>
+            </motion.div>
+          </div>
+        </div>
+      </section>
+
+      {/* VALUE PROPS */}
+      <section className="py-20 bg-card border-y border-border">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -127,40 +248,40 @@ export default function Home() {
           >
             <h2 className="text-3xl font-extrabold tracking-tight">Perché scegliere Vertix</h2>
             <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
-              Il noleggio mensile è la soluzione intelligente per chi vuole flessibilità senza i costi del possesso.
+              Il noleggio a lungo termine è la soluzione intelligente per chi vuole guidare senza i costi e i pensieri del possesso.
             </p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
               {
-                icon: Euro,
+                icon: Shield,
                 title: "Canone tutto incluso",
                 desc: "Assicurazione RC, manutenzione ordinaria e straordinaria tutto nel canone mensile. Zero sorprese.",
               },
               {
-                icon: RefreshCw,
-                title: "Cambia auto quando vuoi",
-                desc: "Non sei soddisfatto? Cambia categoria o modello alla scadenza mensile. Zero penali.",
+                icon: Star,
+                title: "Treno pneumatici incluso",
+                desc: "Con la Promo Privati il cambio gomme stagionale è già compreso. Guidi tutto l'anno senza pensieri.",
               },
               {
-                icon: User,
-                title: "Solo per privati",
-                desc: "Una formula pensata per le esigenze quotidiane delle persone, non delle aziende.",
+                icon: Car,
+                title: "Per privati e professionisti",
+                desc: "Formule dedicate a clienti privati e a professionisti del settore automotive. Offerta su misura per ogni esigenza.",
               },
               {
                 icon: Shield,
                 title: "Assicurazione inclusa",
-                desc: "RC auto sempre inclusa. Polizze kasko e furto disponibili come optional.",
+                desc: "RC auto sempre inclusa in tutti i contratti. Polizze kasko e furto disponibili come optional.",
               },
               {
                 icon: Clock,
-                title: "Pronto in 48 ore",
-                desc: "Dalla richiesta alla consegna in soli 2 giorni lavorativi. Direttamente a casa tua.",
+                title: "Consegna rapida",
+                desc: "Dalla firma del contratto alla consegna dell'auto in tempi ridotti. Direttamente a casa tua.",
               },
               {
-                icon: ArrowRight,
-                title: "Nessun vincolo pluriennale",
-                desc: "Disdici con un semplice preavviso. La libertà di non essere legato per anni.",
+                icon: Wrench,
+                title: "Manutenzione coperta",
+                desc: "Tagliandi, pneumatici e riparazioni incluse. In caso di guasto il soccorso stradale interviene subito.",
               },
             ].map(({ icon: Icon, title, desc }, i) => (
               <motion.div
@@ -169,7 +290,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="p-6 border border-border bg-card hover:border-primary/30 transition-colors"
+                className="p-6 border border-border bg-background hover:border-primary/30 transition-colors"
               >
                 <div className="w-10 h-10 bg-primary/10 flex items-center justify-center mb-4">
                   <Icon size={18} className="text-primary" />
@@ -183,7 +304,7 @@ export default function Home() {
       </section>
 
       {/* FEATURED CARS */}
-      <section className="py-20 bg-card border-y border-border">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-end justify-between mb-12">
             <motion.div
@@ -192,7 +313,7 @@ export default function Home() {
               viewport={{ once: true }}
             >
               <h2 className="text-3xl font-extrabold tracking-tight">Auto in evidenza</h2>
-              <p className="mt-2 text-muted-foreground">Le nostre proposte piu' richieste del momento.</p>
+              <p className="mt-2 text-muted-foreground">Le nostre proposte più richieste del momento.</p>
             </motion.div>
             <Link href="/catalogo" className="hidden sm:flex items-center gap-1 text-primary text-sm font-semibold hover:underline" data-testid="link-view-all-cars">
               Vedi tutto <ChevronRight size={16} />
@@ -202,7 +323,7 @@ export default function Home() {
           {featuredLoading ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-72 bg-background animate-pulse border border-border" />
+                <div key={i} className="h-72 bg-card animate-pulse border border-border" />
               ))}
             </div>
           ) : (
@@ -222,7 +343,7 @@ export default function Home() {
       </section>
 
       {/* CTA BAND */}
-      <section className="py-20 bg-primary/5 border-b border-border">
+      <section className="py-20 bg-primary/5 border-y border-border">
         <div className="max-w-3xl mx-auto px-4 text-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -233,7 +354,7 @@ export default function Home() {
               Pronto a iniziare?
             </h2>
             <p className="text-muted-foreground mb-8 text-lg">
-              Compila il modulo e un nostro consulente ti risponderà entro 24 ore con la soluzione piu' adatta a te.
+              Compila il modulo e un nostro consulente ti risponderà entro 24 ore con la soluzione più adatta a te.
             </p>
             <Link
               href="/contatti"

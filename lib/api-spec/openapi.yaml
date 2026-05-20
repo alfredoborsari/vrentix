@@ -41,6 +41,11 @@ paths:
           required: false
           schema:
             type: string
+        - name: promoTag
+          in: query
+          required: false
+          schema:
+            type: string
       responses:
         "200":
           description: List of cars
@@ -146,7 +151,7 @@ components:
 
     Car:
       type: object
-      required: [id, name, category, pricePerMonth, description, available]
+      required: [id, name, category, pricePerMonth, description, available, anticipo, ivaIncluded]
       properties:
         id:
           type: integer
@@ -173,6 +178,25 @@ components:
           type: boolean
         featured:
           type: boolean
+        durationMonths:
+          type: ["integer", "null"]
+        kmTotal:
+          type: ["integer", "null"]
+        anticipo:
+          type: number
+          description: "Anticipo in euro. 0 = anticipo zero."
+        ivaIncluded:
+          type: boolean
+          description: "true = IVA inclusa nel canone"
+        promoTag:
+          type: ["string", "null"]
+          description: "hictec | privati | segmenti"
+        fuelType:
+          type: ["string", "null"]
+          description: "benzina | ibrido | mild_hybrid | elettrico"
+        availableFrom:
+          type: ["string", "null"]
+          description: "Data disponibilità es. OTTOBRE 2026"
 
     QuoteInput:
       type: object

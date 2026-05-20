@@ -23,6 +23,29 @@ export interface Car {
   imageUrl?: string | null;
   available: boolean;
   featured?: boolean;
+  /** @nullable */
+  durationMonths?: number | null;
+  /** @nullable */
+  kmTotal?: number | null;
+  /** Anticipo in euro. 0 = anticipo zero. */
+  anticipo: number;
+  /** true = IVA inclusa nel canone */
+  ivaIncluded: boolean;
+  /**
+     * hictec | privati | segmenti
+     * @nullable
+     */
+  promoTag?: string | null;
+  /**
+     * benzina | ibrido | mild_hybrid | elettrico
+     * @nullable
+     */
+  fuelType?: string | null;
+  /**
+     * Data disponibilità es. OTTOBRE 2026
+     * @nullable
+     */
+  availableFrom?: string | null;
 }
 
 export interface QuoteInput {
@@ -62,5 +85,6 @@ export interface StatsSummary {
 
 export type ListCarsParams = {
 category?: string;
+promoTag?: string;
 };
 
