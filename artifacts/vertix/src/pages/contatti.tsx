@@ -100,10 +100,10 @@ export default function Contatti() {
   return (
     <div className="min-h-screen pt-16">
       {/* Header */}
-      <section className="border-b border-border bg-card py-16">
+      <section className="border-b border-border/40 py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <div className="inline-flex items-center gap-2 px-3 py-1 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-widest mb-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/8 text-primary text-xs font-semibold uppercase tracking-widest mb-6">
               <span className="w-1.5 h-1.5 bg-primary rounded-full" />
               Contatti
             </div>
@@ -136,7 +136,7 @@ export default function Contatti() {
                         <FormControl>
                           <Input
                             placeholder="Marco"
-                            className="bg-card border-border"
+                            className="glass border-border/60 rounded-xl focus:border-primary/60"
                             data-testid="input-first-name"
                             {...field}
                           />
@@ -154,7 +154,7 @@ export default function Contatti() {
                         <FormControl>
                           <Input
                             placeholder="Bianchi"
-                            className="bg-card border-border"
+                            className="glass border-border/60 rounded-xl focus:border-primary/60"
                             data-testid="input-last-name"
                             {...field}
                           />
@@ -176,7 +176,7 @@ export default function Contatti() {
                           <Input
                             type="email"
                             placeholder="marco@email.it"
-                            className="bg-card border-border"
+                            className="glass border-border/60 rounded-xl focus:border-primary/60"
                             data-testid="input-email"
                             {...field}
                           />
@@ -195,7 +195,7 @@ export default function Contatti() {
                           <Input
                             type="tel"
                             placeholder="+39 333 000 0000"
-                            className="bg-card border-border"
+                            className="glass border-border/60 rounded-xl focus:border-primary/60"
                             data-testid="input-phone"
                             {...field}
                           />
@@ -214,11 +214,11 @@ export default function Contatti() {
                       <FormLabel className="text-xs uppercase tracking-wide text-muted-foreground font-semibold">Categoria auto preferita</FormLabel>
                       <Select onValueChange={field.onChange} value={field.value}>
                         <FormControl>
-                          <SelectTrigger className="bg-card border-border" data-testid="select-car-category">
+                          <SelectTrigger className="glass border-border/60 rounded-xl" data-testid="select-car-category">
                             <SelectValue placeholder="Seleziona una categoria" />
                           </SelectTrigger>
                         </FormControl>
-                        <SelectContent className="bg-card border-border">
+                        <SelectContent className="glass-strong rounded-xl border-border/50">
                           <SelectItem value="city_car">City Car (da 200€/mese)</SelectItem>
                           <SelectItem value="berlina">Berlina (da 260€/mese)</SelectItem>
                           <SelectItem value="suv">SUV (da 360€/mese)</SelectItem>
@@ -241,7 +241,7 @@ export default function Contatti() {
                         <Textarea
                           rows={5}
                           placeholder="Descrivici le tue esigenze: quanti km percorri al mese, se hai preferenze su marche o modelli, se hai bisogno di copertura kasko, ecc."
-                          className="bg-card border-border resize-none"
+                          className="glass border-border/60 rounded-xl resize-none focus:border-primary/60"
                           data-testid="input-message"
                           {...field}
                         />
@@ -254,7 +254,7 @@ export default function Contatti() {
                 <button
                   type="submit"
                   disabled={createQuote.isPending}
-                  className="w-full flex items-center justify-center gap-2 px-8 py-3 bg-primary text-white font-bold uppercase tracking-wide text-sm hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-2 px-8 py-3.5 bg-primary text-white font-bold uppercase tracking-wide text-sm rounded-full hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   data-testid="button-submit-quote"
                 >
                   {createQuote.isPending ? (
@@ -311,8 +311,8 @@ export default function Contatti() {
                 testId: "text-hours",
               },
             ].map(({ icon: Icon, label, value, href, testId }) => (
-              <div key={label} className="bg-card border border-border p-5 flex items-start gap-4">
-                <div className="w-9 h-9 bg-primary/10 flex items-center justify-center shrink-0">
+              <div key={label} className="glass rounded-2xl p-5 flex items-start gap-4 hover:border-primary/30 transition-all duration-200">
+                <div className="w-9 h-9 bg-primary/15 rounded-xl flex items-center justify-center shrink-0">
                   <Icon size={16} className="text-primary" />
                 </div>
                 <div>
@@ -328,7 +328,7 @@ export default function Contatti() {
               </div>
             ))}
 
-            <div className="bg-primary/5 border border-primary/20 p-5">
+            <div className="rounded-2xl bg-primary/8 border border-primary/20 p-5">
               <p className="text-sm text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">Risposta garantita entro 24 ore</strong> nei giorni lavorativi. Per urgenze, chiama direttamente.
               </p>

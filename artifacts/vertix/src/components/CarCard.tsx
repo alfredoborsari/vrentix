@@ -31,10 +31,10 @@ const categoryLabels: Record<string, string> = {
 };
 
 const categoryColors: Record<string, string> = {
-  city_car: "bg-blue-500/10 text-blue-400 border-blue-500/30",
-  berlina: "bg-primary/10 text-primary border-primary/30",
-  suv: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30",
-  minivan: "bg-violet-500/10 text-violet-400 border-violet-500/30",
+  city_car: "bg-blue-500/15 text-blue-400 border-blue-500/30",
+  berlina: "bg-primary/15 text-primary border-primary/30",
+  suv: "bg-cyan-500/15 text-cyan-400 border-cyan-500/30",
+  minivan: "bg-violet-500/15 text-violet-400 border-violet-500/30",
 };
 
 const promoColors: Record<string, string> = {
@@ -69,24 +69,26 @@ export default function CarCard({ car, index = 0 }: { car: Car; index?: number }
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.07, duration: 0.4 }}
-      className="bg-card border border-border hover:border-primary/40 transition-colors flex flex-col group"
+      className="glass rounded-2xl overflow-hidden flex flex-col group hover:border-primary/40 hover:shadow-lg hover:shadow-primary/10 transition-all duration-300"
       data-testid={`card-car-${car.id}`}
     >
       {/* Image */}
-      <div className="relative aspect-square bg-gradient-to-br from-secondary to-background overflow-hidden flex items-center justify-center">
+      <div className="relative aspect-square overflow-hidden">
         {car.imageUrl ? (
           <img
             src={car.imageUrl}
             alt={`${car.brand ?? ""} ${car.model ?? car.name}`}
-            className="w-full h-full object-cover"
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
           />
         ) : (
-          <div className="text-6xl font-black text-primary/10 tracking-tight select-none">
-            {(car.brand ?? car.name).toUpperCase()}
+          <div className="w-full h-full bg-gradient-to-br from-secondary to-background flex items-center justify-center">
+            <div className="text-6xl font-black text-primary/10 tracking-tight select-none">
+              {(car.brand ?? car.name).toUpperCase()}
+            </div>
           </div>
         )}
         {car.promoTag && (
-          <div className={`absolute top-3 right-3 px-2 py-0.5 text-xs font-bold uppercase tracking-wide border ${promoColors[car.promoTag] ?? "bg-secondary text-foreground border-border"}`}>
+          <div className={`absolute top-3 right-3 px-3 py-1 text-xs font-bold uppercase tracking-wide rounded-full border ${promoColors[car.promoTag] ?? "bg-secondary text-foreground border-border"}`}>
             {promoLabels[car.promoTag] ?? car.promoTag}
           </div>
         )}
@@ -95,7 +97,7 @@ export default function CarCard({ car, index = 0 }: { car: Car; index?: number }
       <div className="p-5 flex flex-col flex-1">
         {/* Category + fuel */}
         <div className="flex items-center gap-2">
-          <span className={`inline-block px-2 py-0.5 text-xs font-semibold border tracking-wide ${categoryColors[car.category] ?? "bg-secondary text-foreground border-border"}`}>
+          <span className={`inline-block px-2.5 py-0.5 text-xs font-semibold border rounded-full tracking-wide ${categoryColors[car.category] ?? "bg-secondary text-foreground border-border"}`}>
             {categoryLabels[car.category] ?? car.category}
           </span>
           {car.fuelType && (
@@ -153,7 +155,7 @@ export default function CarCard({ car, index = 0 }: { car: Car; index?: number }
             </div>
             <Link
               href={`/auto/${car.id}`}
-              className="flex items-center gap-1.5 px-4 py-2 bg-primary text-white text-xs font-bold uppercase tracking-wide hover:bg-primary/90 transition-colors group-hover:gap-2.5"
+              className="flex items-center gap-1.5 px-4 py-2 bg-primary text-white text-xs font-bold uppercase tracking-wide rounded-full hover:bg-primary/90 hover:shadow-md hover:shadow-primary/30 transition-all duration-200 group-hover:gap-2.5"
               data-testid={`button-car-detail-${car.id}`}
             >
               Dettagli <ArrowRight size={12} />

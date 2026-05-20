@@ -18,11 +18,11 @@ export default function Home() {
     <div className="min-h-screen">
       {/* HERO */}
       <section className="relative pt-16 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/8 via-primary/3 to-transparent pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center py-16 lg:py-24">
             <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.1 } } }}>
-              <motion.div custom={0} variants={fadeUp} className="inline-flex items-center gap-2 px-3 py-1 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-widest mb-6">
+              <motion.div custom={0} variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/8 text-primary text-xs font-semibold uppercase tracking-widest mb-6">
                 <span className="w-1.5 h-1.5 bg-primary rounded-full" />
                 Noleggio a Lungo Termine
               </motion.div>
@@ -37,14 +37,14 @@ export default function Home() {
               <motion.div custom={3} variants={fadeUp} className="mt-8 flex flex-col gap-3">
                 <Link
                   href="/catalogo"
-                  className="flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white font-bold uppercase tracking-wide text-sm hover:bg-primary/90 transition-colors"
+                  className="flex items-center justify-center gap-2 px-6 py-3.5 bg-primary text-white font-bold uppercase tracking-wide text-sm rounded-full hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 transition-all duration-200"
                   data-testid="button-hero-catalog"
                 >
                   Scopri il catalogo <ArrowRight size={16} />
                 </Link>
                 <Link
                   href="/contatti"
-                  className="flex items-center justify-center gap-2 px-6 py-3 border border-border text-foreground font-semibold uppercase tracking-wide text-sm hover:bg-secondary transition-colors"
+                  className="flex items-center justify-center gap-2 px-6 py-3.5 border border-border/60 bg-white/5 text-foreground font-semibold uppercase tracking-wide text-sm rounded-full hover:bg-white/10 hover:border-border transition-all duration-200"
                   data-testid="button-hero-quote"
                 >
                   Richiedi preventivo
@@ -59,11 +59,11 @@ export default function Home() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="relative"
             >
-              <div className="absolute inset-0 bg-primary/10 blur-3xl -z-10" />
+              <div className="absolute inset-0 bg-primary/15 blur-3xl -z-10 rounded-full" />
               <img
                 src={heroImage}
                 alt="Vertix — Noleggio Auto Mensile"
-                className="w-full h-auto object-contain"
+                className="w-full h-auto object-contain rounded-3xl"
                 data-testid="img-hero"
               />
             </motion.div>
@@ -80,7 +80,7 @@ export default function Home() {
             viewport={{ once: true }}
             className="mb-12"
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 border border-primary/30 text-primary text-xs font-semibold uppercase tracking-widest mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/8 text-primary text-xs font-semibold uppercase tracking-widest mb-4">
               <span className="w-1.5 h-1.5 bg-primary rounded-full" />
               Promozioni del mese
             </div>
@@ -94,26 +94,28 @@ export default function Home() {
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="border border-emerald-500/30 bg-card p-8"
+              className="glass rounded-2xl p-8 border-emerald-500/20 hover:border-emerald-500/40 hover:shadow-lg transition-all duration-300"
             >
               <div className="flex items-start justify-between mb-6">
                 <div>
-                  <span className="inline-block px-3 py-1 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-widest mb-3">
+                  <span className="inline-block px-3 py-1 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-widest rounded-full mb-3">
                     Promo CHtec
                   </span>
                   <h3 className="text-2xl font-extrabold">Anticipo Zero</h3>
                   <p className="text-muted-foreground text-sm mt-1">60 mesi · 12.000 km/anno · IVA esclusa</p>
                 </div>
-                <Wrench size={32} className="text-emerald-500/40 shrink-0" />
+                <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 flex items-center justify-center">
+                  <Wrench size={22} className="text-emerald-400" />
+                </div>
               </div>
 
-              <div className="space-y-3 mb-6">
+              <div className="space-y-1 mb-6">
                 {[
                   { name: "Fiat Pandina Mild Hybrid", fuel: "Mild Hybrid", price: 245 },
                   { name: "Kia Picanto", fuel: "Benzina", price: 250 },
                   { name: "Citroën C3 Turbo 100cv", fuel: "Benzina", price: 290 },
                 ].map((car) => (
-                  <div key={car.name} className="flex items-center justify-between py-3 border-b border-border/50">
+                  <div key={car.name} className="flex items-center justify-between py-3 border-b border-border/40">
                     <div>
                       <span className="font-semibold text-sm">{car.name}</span>
                       <span className="ml-2 text-xs text-muted-foreground">{car.fuel}</span>
@@ -133,7 +135,7 @@ export default function Home() {
 
               <Link
                 href="/prezzi"
-                className="flex items-center justify-center gap-2 w-full py-3 border border-emerald-500/40 text-emerald-400 text-sm font-bold uppercase tracking-wide hover:bg-emerald-500/10 transition-colors"
+                className="flex items-center justify-center gap-2 w-full py-3 border border-emerald-500/40 text-emerald-400 text-sm font-bold uppercase tracking-wide rounded-full hover:bg-emerald-500/10 transition-all duration-200"
               >
                 Scopri la Promo CHtec <ArrowRight size={14} />
               </Link>
@@ -144,26 +146,28 @@ export default function Home() {
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="border border-amber-500/30 bg-card p-8"
+              className="glass rounded-2xl p-8 border-amber-500/20 hover:border-amber-500/40 hover:shadow-lg transition-all duration-300"
             >
               <div className="flex items-start justify-between mb-6">
                 <div>
-                  <span className="inline-block px-3 py-1 bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold uppercase tracking-widest mb-3">
+                  <span className="inline-block px-3 py-1 bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold uppercase tracking-widest rounded-full mb-3">
                     Promo Privati
                   </span>
                   <h3 className="text-2xl font-extrabold">Treno Pneumatici Incluso</h3>
                   <p className="text-muted-foreground text-sm mt-1">48 mesi · 120.000 km totali · IVA inclusa</p>
                 </div>
-                <Car size={32} className="text-amber-500/40 shrink-0" />
+                <div className="w-12 h-12 rounded-2xl bg-amber-500/10 flex items-center justify-center">
+                  <Car size={22} className="text-amber-400" />
+                </div>
               </div>
 
-              <div className="space-y-3 mb-6">
+              <div className="space-y-1 mb-6">
                 {[
                   { name: "Toyota Aygo X Full Hybrid", fuel: "Full Hybrid", price: 340 },
                   { name: "Škoda Kamiq DSG", fuel: "Benzina", price: 399 },
                   { name: "Nissan Juke Hybrid", fuel: "Full Hybrid", price: 475 },
                 ].map((car) => (
-                  <div key={car.name} className="flex items-center justify-between py-3 border-b border-border/50">
+                  <div key={car.name} className="flex items-center justify-between py-3 border-b border-border/40">
                     <div>
                       <span className="font-semibold text-sm">{car.name}</span>
                       <span className="ml-2 text-xs text-muted-foreground">{car.fuel}</span>
@@ -183,7 +187,7 @@ export default function Home() {
 
               <Link
                 href="/prezzi"
-                className="flex items-center justify-center gap-2 w-full py-3 border border-amber-500/40 text-amber-400 text-sm font-bold uppercase tracking-wide hover:bg-amber-500/10 transition-colors"
+                className="flex items-center justify-center gap-2 w-full py-3 border border-amber-500/40 text-amber-400 text-sm font-bold uppercase tracking-wide rounded-full hover:bg-amber-500/10 transition-all duration-200"
               >
                 Scopri la Promo Privati <ArrowRight size={14} />
               </Link>
@@ -193,7 +197,7 @@ export default function Home() {
       </section>
 
       {/* VALUE PROPS */}
-      <section className="py-20 bg-card border-y border-border">
+      <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -206,7 +210,7 @@ export default function Home() {
               Il noleggio a lungo termine è la soluzione intelligente per chi vuole guidare senza i costi e i pensieri del possesso.
             </p>
           </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {[
               {
                 icon: Shield,
@@ -245,10 +249,10 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="p-6 border border-border bg-background hover:border-primary/30 transition-colors"
+                className="glass rounded-2xl p-6 hover:border-primary/30 hover:shadow-md hover:shadow-primary/8 transition-all duration-300"
               >
-                <div className="w-10 h-10 bg-primary/10 flex items-center justify-center mb-4">
-                  <Icon size={18} className="text-primary" />
+                <div className="w-11 h-11 bg-primary/12 rounded-xl flex items-center justify-center mb-4">
+                  <Icon size={19} className="text-primary" />
                 </div>
                 <h3 className="font-bold text-base mb-2">{title}</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
@@ -278,7 +282,7 @@ export default function Home() {
           {featuredLoading ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-72 bg-card animate-pulse border border-border" />
+                <div key={i} className="h-72 glass rounded-2xl animate-pulse" />
               ))}
             </div>
           ) : (
@@ -290,7 +294,7 @@ export default function Home() {
           )}
 
           <div className="mt-10 text-center sm:hidden">
-            <Link href="/catalogo" className="inline-flex items-center gap-2 px-6 py-3 border border-border text-sm font-bold uppercase tracking-wide hover:bg-secondary transition-colors">
+            <Link href="/catalogo" className="inline-flex items-center gap-2 px-6 py-3 border border-border/60 bg-white/5 text-sm font-bold uppercase tracking-wide rounded-full hover:bg-white/10 transition-all duration-200">
               Vedi tutto il catalogo <ArrowRight size={14} />
             </Link>
           </div>
@@ -298,8 +302,10 @@ export default function Home() {
       </section>
 
       {/* CTA BAND */}
-      <section className="py-20 bg-primary/5 border-y border-border">
-        <div className="max-w-3xl mx-auto px-4 text-center">
+      <section className="py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-primary/5 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent pointer-events-none" />
+        <div className="max-w-3xl mx-auto px-4 text-center relative">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -313,7 +319,7 @@ export default function Home() {
             </p>
             <Link
               href="/contatti"
-              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold uppercase tracking-wide text-sm hover:bg-primary/90 transition-colors"
+              className="inline-flex items-center gap-2 px-8 py-4 bg-primary text-white font-bold uppercase tracking-wide text-sm rounded-full hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/30 transition-all duration-200"
               data-testid="button-bottom-cta"
             >
               Richiedi informazioni ora <ArrowRight size={16} />

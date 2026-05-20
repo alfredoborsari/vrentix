@@ -1,0 +1,90 @@
+Copia e incolla questo prompt su Replit:
+
+---
+
+Vorrei aggiornare il design generale del sito applicando un tema **Apple-style glass / liquid glass**, elegante, moderno e premium, senza stravolgere struttura, contenuti o funzionalità esistenti.
+
+Obiettivo: rendere il sito più pulito, luminoso, raffinato e contemporaneo, con un’interfaccia ispirata al linguaggio visivo Apple: vetro satinato, trasparenze, blur, bordi morbidi, ombre leggere e profondità visiva.
+
+Interventi richiesti:
+
+1. **Tema generale**
+
+   * Applicare uno stile “glassmorphism” moderno.
+   * Usare background morbidi, gradienti delicati e superfici semi-trasparenti.
+   * Evitare effetti troppo pesanti o pacchiani.
+   * Il risultato deve sembrare premium, ordinato e professionale.
+
+2. **Card, box e sezioni**
+
+   * Trasformare card, contenitori, box informativi e sezioni evidenziate in elementi glass:
+
+     * background semi-trasparente;
+     * blur dello sfondo;
+     * bordi sottili chiari;
+     * ombre leggere;
+     * border-radius morbido.
+   * Mantenere sempre ottima leggibilità del testo.
+
+3. **Header / navbar**
+
+   * Rendere la navbar sticky o comunque più elegante con effetto vetro:
+
+     * sfondo semi-trasparente;
+     * backdrop blur;
+     * bordo inferiore leggero;
+     * look pulito in stile Apple.
+
+4. **Bottoni**
+
+   * Aggiornare i bottoni principali con uno stile più moderno:
+
+     * bordi arrotondati;
+     * hover morbido;
+     * micro-animazioni leggere;
+     * effetto luminoso o glass dove coerente.
+   * I bottoni CTA devono restare molto visibili e chiari.
+
+5. **Form e input**
+
+   * Applicare lo stesso stile agli input:
+
+     * sfondo leggermente trasparente;
+     * bordo sottile;
+     * focus state elegante;
+     * migliorare spaziatura e leggibilità.
+
+6. **Tipografia e spaziature**
+
+   * Migliorare la gerarchia visiva dei testi.
+   * Aumentare leggermente gli spazi tra sezioni.
+   * Rendere il layout più arioso e meno “piatto”.
+   * Mantenere font e testi esistenti, salvo piccoli miglioramenti coerenti.
+
+7. **Animazioni**
+
+   * Aggiungere solo micro-animazioni leggere:
+
+     * hover su card e bottoni;
+     * transizioni fluide;
+     * eventuale leggero movimento o glow.
+   * Non inserire animazioni invasive.
+
+8. **Responsive**
+
+   * Verificare che il nuovo stile funzioni bene anche da mobile.
+   * Evitare elementi troppo larghi, sovrapposti o difficili da leggere.
+
+9. **Performance**
+
+   * Usare gli effetti blur in modo controllato.
+   * Non appesantire troppo il sito.
+   * Non rompere componenti, link, form o funzionalità esistenti.
+
+Importante: non modificare i contenuti, non cambiare la struttura logica del sito e non rimuovere sezioni. Voglio solo un restyling estetico globale in stile **Apple Liquid Glass / glassmorphism premium**.
+
+---
+
+Versione più corta, se vuoi essere più diretto:
+
+> Applica al sito un restyling estetico globale in stile Apple Liquid Glass / glassmorphism premium. Mantieni struttura, contenuti e funzionalità esistenti, ma aggiorna navbar, card, sezioni, bottoni, form e contenitori con sfondi semi-trasparenti, blur, bordi morbidi, ombre leggere, gradienti delicati, micro-animazioni e una UI più ariosa, elegante e moderna. Il risultato deve essere pulito, professionale, leggibile e perfettamente responsive.
