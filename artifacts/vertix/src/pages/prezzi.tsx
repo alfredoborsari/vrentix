@@ -114,19 +114,19 @@ const comparisons = [
 const faqs = [
   {
     q: "Quanto dura il contratto?",
-    a: "I contratti hanno durata standard di 48 mesi (Promo Privati) o 60 mesi (Promo HiTec e Segmenti). Al termine è possibile rinnovare o cambiare vettura.",
+    a: "I contratti hanno durata standard di 48 mesi (Promo Privati) o 60 mesi (Promo CHtec e Segmenti). Al termine è possibile rinnovare o cambiare vettura.",
   },
   {
     q: "Quanti km posso percorrere?",
-    a: "Dipende dalla formula: la Promo HiTec prevede 12.000 km/anno (60.000 totali in 60 mesi); la Promo Privati 120.000 km totali in 48 mesi; i Segmenti 50.000 km totali in 60 mesi.",
+    a: "Dipende dalla formula: la Promo CHtec prevede 12.000 km/anno (60.000 totali in 60 mesi); la Promo Privati 120.000 km totali in 48 mesi; i Segmenti 50.000 km totali in 60 mesi.",
   },
   {
     q: "È richiesto un anticipo?",
-    a: "La Promo HiTec ha anticipo zero. Le altre formule prevedono un anticipo che va da 2.500€ a 4.000€ a seconda del veicolo scelto.",
+    a: "La Promo CHtec ha anticipo zero. Le altre formule prevedono un anticipo che va da 2.500€ a 4.000€ a seconda del veicolo scelto.",
   },
   {
     q: "Il prezzo indicato è IVA inclusa o esclusa?",
-    a: "Dipende dalla formula. La Promo Privati ha i prezzi IVA inclusa. La Promo HiTec e i Segmenti indicano il canone IVA esclusa (da aggiungere 22%).",
+    a: "Dipende dalla formula. La Promo Privati ha i prezzi IVA inclusa. La Promo CHtec e i Segmenti indicano il canone IVA esclusa (da aggiungere 22%).",
   },
   {
     q: "L'assicurazione è sempre inclusa?",
@@ -170,7 +170,7 @@ export default function Prezzi() {
           >
             <div className="flex items-center gap-4 mb-4">
               <span className="inline-block px-3 py-1 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-widest">
-                Promo HiTec
+                Promo CHtec
               </span>
               <div className="h-px flex-1 bg-emerald-500/20" />
             </div>
@@ -195,7 +195,7 @@ export default function Prezzi() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
                 className="border border-emerald-500/20 bg-card p-6 flex flex-col"
-                data-testid={`hictec-car-${i}`}
+                data-testid={`chtec-car-${i}`}
               >
                 <div className="flex-1">
                   <h3 className="font-bold text-lg">{car.name}</h3>

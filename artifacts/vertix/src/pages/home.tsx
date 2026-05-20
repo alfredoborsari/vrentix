@@ -134,7 +134,7 @@ export default function Home() {
           </motion.div>
 
           <div className="grid lg:grid-cols-2 gap-6">
-            {/* Promo HiTec */}
+            {/* Promo CHtec */}
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -144,7 +144,7 @@ export default function Home() {
               <div className="flex items-start justify-between mb-6">
                 <div>
                   <span className="inline-block px-3 py-1 bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-xs font-bold uppercase tracking-widest mb-3">
-                    Promo HiTec
+                    Promo CHtec
                   </span>
                   <h3 className="text-2xl font-extrabold">Anticipo Zero</h3>
                   <p className="text-muted-foreground text-sm mt-1">60 mesi · 12.000 km/anno · IVA esclusa</p>
@@ -180,7 +180,7 @@ export default function Home() {
                 href="/prezzi"
                 className="flex items-center justify-center gap-2 w-full py-3 border border-emerald-500/40 text-emerald-400 text-sm font-bold uppercase tracking-wide hover:bg-emerald-500/10 transition-colors"
               >
-                Scopri la Promo HiTec <ArrowRight size={14} />
+                Scopri la Promo CHtec <ArrowRight size={14} />
               </Link>
             </motion.div>
 
