@@ -254,7 +254,7 @@ export default function Contatti() {
                 <button
                   type="submit"
                   disabled={createQuote.isPending}
-                  className="flex items-center gap-2 px-8 py-3 bg-primary text-white font-bold uppercase tracking-wide text-sm hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full flex items-center justify-center gap-2 px-8 py-3 bg-primary text-white font-bold uppercase tracking-wide text-sm hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                   data-testid="button-submit-quote"
                 >
                   {createQuote.isPending ? (
