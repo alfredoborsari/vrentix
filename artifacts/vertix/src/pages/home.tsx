@@ -31,7 +31,7 @@ export default function Home() {
                 <span className="text-primary">senza pensieri</span>
               </motion.h1>
               <motion.p custom={2} variants={fadeUp} className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-lg">
-                Soluzioni di <strong className="text-foreground">noleggio a lungo termine</strong> per <strong className="text-foreground">privati</strong> e <strong className="text-foreground">professionisti</strong>. Canone tutto incluso: assicurazione, manutenzione e soccorso stradale.
+                Soluzioni di <span className="font-semibold text-foreground">noleggio a lungo termine</span> per <span className="font-semibold text-foreground">privati</span> e <span className="font-semibold text-foreground">professionisti</span>. Canone tutto incluso: assicurazione, manutenzione e soccorso stradale.
               </motion.p>
               <motion.div custom={3} variants={fadeUp} className="mt-8 flex flex-col gap-3">
                 <Link
