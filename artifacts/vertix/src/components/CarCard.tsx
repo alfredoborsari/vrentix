@@ -72,11 +72,19 @@ export default function CarCard({ car, index = 0 }: { car: Car; index?: number }
       className="bg-card border border-border hover:border-primary/40 transition-colors flex flex-col group"
       data-testid={`card-car-${car.id}`}
     >
-      {/* Image placeholder */}
+      {/* Image */}
       <div className="relative h-44 bg-gradient-to-br from-secondary to-background overflow-hidden flex items-center justify-center">
-        <div className="text-6xl font-black text-primary/10 tracking-tight select-none">
-          {(car.brand ?? car.name).toUpperCase()}
-        </div>
+        {car.imageUrl ? (
+          <img
+            src={car.imageUrl}
+            alt={`${car.brand ?? ""} ${car.model ?? car.name}`}
+            className="w-full h-full object-cover"
+          />
+        ) : (
+          <div className="text-6xl font-black text-primary/10 tracking-tight select-none">
+            {(car.brand ?? car.name).toUpperCase()}
+          </div>
+        )}
         {car.availableFrom && (
           <div className="absolute top-3 left-3 px-2 py-0.5 bg-background/80 text-muted-foreground text-xs font-semibold uppercase tracking-wide border border-border">
             Disp. {car.availableFrom}

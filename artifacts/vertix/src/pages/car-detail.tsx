@@ -62,11 +62,19 @@ export default function CarDetail() {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="relative bg-card border border-border flex items-center justify-center h-72 lg:h-auto"
+            className="relative bg-card border border-border flex items-center justify-center h-72 lg:h-auto overflow-hidden"
           >
-            <div className="text-8xl font-black text-primary/10 tracking-tight select-none">
-              {(car.brand ?? car.name).toUpperCase()}
-            </div>
+            {car.imageUrl ? (
+              <img
+                src={car.imageUrl}
+                alt={`${car.brand ?? ""} ${car.model ?? car.name}`}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="text-8xl font-black text-primary/10 tracking-tight select-none">
+                {(car.brand ?? car.name).toUpperCase()}
+              </div>
+            )}
             {car.featured && (
               <div className="absolute top-4 right-4 px-3 py-1 bg-primary text-white text-xs font-bold uppercase tracking-wider">
                 In evidenza
