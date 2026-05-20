@@ -71,6 +71,111 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FEATURED CARS */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-end justify-between mb-12">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+            >
+              <h2 className="text-3xl font-extrabold tracking-tight">Auto in evidenza</h2>
+              <p className="mt-2 text-muted-foreground">Le nostre proposte più richieste del momento.</p>
+            </motion.div>
+            <Link href="/catalogo" className="hidden sm:flex items-center gap-1 text-primary text-sm font-semibold hover:underline" data-testid="link-view-all-cars">
+              Vedi tutto <ChevronRight size={16} />
+            </Link>
+          </div>
+
+          {featuredLoading ? (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="h-72 glass rounded-2xl animate-pulse" />
+              ))}
+            </div>
+          ) : (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {featured?.map((car, i) => (
+                <CarCard key={car.id} car={car} index={i} />
+              ))}
+            </div>
+          )}
+
+          <div className="mt-10 text-center sm:hidden">
+            <Link href="/catalogo" className="inline-flex items-center gap-2 px-6 py-3 border border-border/60 bg-white/5 text-sm font-bold uppercase tracking-wide rounded-full hover:bg-white/10 transition-all duration-200">
+              Vedi tutto il catalogo <ArrowRight size={14} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* VALUE PROPS */}
+      <section className="py-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-14"
+          >
+            <h2 className="text-3xl font-extrabold tracking-tight">Perché scegliere Vertix</h2>
+            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
+              Il noleggio a lungo termine è la soluzione intelligente per chi vuole guidare senza i costi e i pensieri del possesso.
+            </p>
+          </motion.div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {[
+              {
+                icon: Shield,
+                title: "Canone tutto incluso",
+                desc: "Assicurazione RC, manutenzione ordinaria e straordinaria tutto nel canone mensile. Zero sorprese.",
+              },
+              {
+                icon: Star,
+                title: "Treno pneumatici incluso",
+                desc: "Con la Promo Privati il cambio gomme stagionale è già compreso. Guidi tutto l'anno senza pensieri.",
+              },
+              {
+                icon: Car,
+                title: "Per privati e professionisti",
+                desc: "Formule dedicate a clienti privati e a professionisti del settore automotive. Offerta su misura per ogni esigenza.",
+              },
+              {
+                icon: Shield,
+                title: "Assicurazione inclusa",
+                desc: "RC auto sempre inclusa in tutti i contratti. Polizze kasko e furto disponibili come optional.",
+              },
+              {
+                icon: Clock,
+                title: "Consegna rapida",
+                desc: "Dalla firma del contratto alla consegna dell'auto in tempi ridotti. Direttamente a casa tua.",
+              },
+              {
+                icon: Wrench,
+                title: "Manutenzione coperta",
+                desc: "Tagliandi, pneumatici e riparazioni incluse. In caso di guasto il soccorso stradale interviene subito.",
+              },
+            ].map(({ icon: Icon, title, desc }, i) => (
+              <motion.div
+                key={title}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="glass rounded-2xl p-6 hover:border-primary/30 hover:shadow-md hover:shadow-primary/8 transition-all duration-300"
+              >
+                <div className="w-11 h-11 bg-primary/12 rounded-xl flex items-center justify-center mb-4">
+                  <Icon size={19} className="text-primary" />
+                </div>
+                <h3 className="font-bold text-base mb-2">{title}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* PROMOZIONI DEL MESE */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -192,111 +297,6 @@ export default function Home() {
                 Scopri la Promo Privati <ArrowRight size={14} />
               </Link>
             </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* VALUE PROPS */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-center mb-14"
-          >
-            <h2 className="text-3xl font-extrabold tracking-tight">Perché scegliere Vertix</h2>
-            <p className="mt-3 text-muted-foreground max-w-xl mx-auto">
-              Il noleggio a lungo termine è la soluzione intelligente per chi vuole guidare senza i costi e i pensieri del possesso.
-            </p>
-          </motion.div>
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {[
-              {
-                icon: Shield,
-                title: "Canone tutto incluso",
-                desc: "Assicurazione RC, manutenzione ordinaria e straordinaria tutto nel canone mensile. Zero sorprese.",
-              },
-              {
-                icon: Star,
-                title: "Treno pneumatici incluso",
-                desc: "Con la Promo Privati il cambio gomme stagionale è già compreso. Guidi tutto l'anno senza pensieri.",
-              },
-              {
-                icon: Car,
-                title: "Per privati e professionisti",
-                desc: "Formule dedicate a clienti privati e a professionisti del settore automotive. Offerta su misura per ogni esigenza.",
-              },
-              {
-                icon: Shield,
-                title: "Assicurazione inclusa",
-                desc: "RC auto sempre inclusa in tutti i contratti. Polizze kasko e furto disponibili come optional.",
-              },
-              {
-                icon: Clock,
-                title: "Consegna rapida",
-                desc: "Dalla firma del contratto alla consegna dell'auto in tempi ridotti. Direttamente a casa tua.",
-              },
-              {
-                icon: Wrench,
-                title: "Manutenzione coperta",
-                desc: "Tagliandi, pneumatici e riparazioni incluse. In caso di guasto il soccorso stradale interviene subito.",
-              },
-            ].map(({ icon: Icon, title, desc }, i) => (
-              <motion.div
-                key={title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.08 }}
-                className="glass rounded-2xl p-6 hover:border-primary/30 hover:shadow-md hover:shadow-primary/8 transition-all duration-300"
-              >
-                <div className="w-11 h-11 bg-primary/12 rounded-xl flex items-center justify-center mb-4">
-                  <Icon size={19} className="text-primary" />
-                </div>
-                <h3 className="font-bold text-base mb-2">{title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* FEATURED CARS */}
-      <section className="py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between mb-12">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-3xl font-extrabold tracking-tight">Auto in evidenza</h2>
-              <p className="mt-2 text-muted-foreground">Le nostre proposte più richieste del momento.</p>
-            </motion.div>
-            <Link href="/catalogo" className="hidden sm:flex items-center gap-1 text-primary text-sm font-semibold hover:underline" data-testid="link-view-all-cars">
-              Vedi tutto <ChevronRight size={16} />
-            </Link>
-          </div>
-
-          {featuredLoading ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[...Array(4)].map((_, i) => (
-                <div key={i} className="h-72 glass rounded-2xl animate-pulse" />
-              ))}
-            </div>
-          ) : (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {featured?.map((car, i) => (
-                <CarCard key={car.id} car={car} index={i} />
-              ))}
-            </div>
-          )}
-
-          <div className="mt-10 text-center sm:hidden">
-            <Link href="/catalogo" className="inline-flex items-center gap-2 px-6 py-3 border border-border/60 bg-white/5 text-sm font-bold uppercase tracking-wide rounded-full hover:bg-white/10 transition-all duration-200">
-              Vedi tutto il catalogo <ArrowRight size={14} />
-            </Link>
           </div>
         </div>
       </section>
