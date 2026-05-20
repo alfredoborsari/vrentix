@@ -50,18 +50,6 @@ export default function Home() {
                   Richiedi preventivo
                 </Link>
               </motion.div>
-              <motion.div custom={4} variants={fadeUp} className="mt-10 flex flex-wrap gap-6">
-                {[
-                  { icon: Star, label: "Anticipo zero disponibile" },
-                  { icon: Shield, label: "Assicurazione inclusa" },
-                  { icon: Clock, label: "Treno pneumatici incluso" },
-                ].map(({ icon: Icon, label }) => (
-                  <div key={label} className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Icon size={15} className="text-primary" />
-                    {label}
-                  </div>
-                ))}
-              </motion.div>
             </motion.div>
 
             {/* Hero image */}
