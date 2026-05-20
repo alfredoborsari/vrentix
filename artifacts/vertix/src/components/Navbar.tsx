@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import logo from "@assets/logo_vrent.png";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -19,11 +20,8 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group">
-          <div className="w-8 h-8 flex items-center justify-center bg-primary text-white font-black text-sm tracking-tighter" style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }}>
-            V
-          </div>
-          <span className="font-extrabold text-lg tracking-tight text-foreground uppercase">VERTIX</span>
+        <Link href="/" className="flex items-center group">
+          <img src={logo} alt="Vrent — Vertix SRL" className="h-10 w-auto object-contain" />
         </Link>
 
         {/* Desktop nav */}

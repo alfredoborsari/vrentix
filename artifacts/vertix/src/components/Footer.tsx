@@ -1,5 +1,6 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin } from "lucide-react";
+import logo from "@assets/logo_vrent.png";
 
 export default function Footer() {
   return (
@@ -8,11 +9,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           {/* Brand */}
           <div className="md:col-span-1">
-            <div className="flex items-center gap-2 mb-4">
-              <div className="w-8 h-8 flex items-center justify-center bg-primary text-white font-black text-sm" style={{ clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)" }}>
-                V
-              </div>
-              <span className="font-extrabold text-lg tracking-tight uppercase">VERTIX</span>
+            <div className="mb-4">
+              <img src={logo} alt="Vrent — Vertix SRL" className="h-12 w-auto object-contain brightness-0 invert" />
             </div>
             <p className="text-muted-foreground text-sm leading-relaxed">
               La formula flessibile di noleggio auto mensile pensata per i privati.
