@@ -62,7 +62,7 @@ export default function CarDetail() {
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="relative bg-card border border-border flex items-center justify-center h-72 lg:h-auto overflow-hidden"
+            className="relative bg-card border border-border flex items-center justify-center aspect-square overflow-hidden"
           >
             {car.imageUrl ? (
               <img
