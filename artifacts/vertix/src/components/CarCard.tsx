@@ -73,7 +73,7 @@ export default function CarCard({ car, index = 0 }: { car: Car; index?: number }
       data-testid={`card-car-${car.id}`}
     >
       {/* Image */}
-      <div className="relative aspect-square overflow-hidden">
+      <Link href={`/auto/${car.id}`} className="relative aspect-square overflow-hidden block cursor-pointer">
         {car.imageUrl ? (
           <img
             src={car.imageUrl}
@@ -92,7 +92,7 @@ export default function CarCard({ car, index = 0 }: { car: Car; index?: number }
             {promoLabels[car.promoTag] ?? car.promoTag}
           </div>
         )}
-      </div>
+      </Link>
 
       <div className="p-5 flex flex-col flex-1">
         {/* Category + fuel */}
