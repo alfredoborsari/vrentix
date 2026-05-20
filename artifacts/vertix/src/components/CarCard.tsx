@@ -73,7 +73,7 @@ export default function CarCard({ car, index = 0 }: { car: Car; index?: number }
       data-testid={`card-car-${car.id}`}
     >
       {/* Image */}
-      <div className="relative h-44 bg-gradient-to-br from-secondary to-background overflow-hidden flex items-center justify-center">
+      <div className="relative aspect-square bg-gradient-to-br from-secondary to-background overflow-hidden flex items-center justify-center">
         {car.imageUrl ? (
           <img
             src={car.imageUrl}
