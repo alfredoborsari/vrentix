@@ -85,11 +85,6 @@ export default function CarCard({ car, index = 0 }: { car: Car; index?: number }
             {(car.brand ?? car.name).toUpperCase()}
           </div>
         )}
-        {car.availableFrom && (
-          <div className="absolute top-3 left-3 px-2 py-0.5 bg-background/80 text-muted-foreground text-xs font-semibold uppercase tracking-wide border border-border">
-            Disp. {car.availableFrom}
-          </div>
-        )}
         {car.promoTag && (
           <div className={`absolute top-3 right-3 px-2 py-0.5 text-xs font-bold uppercase tracking-wide border ${promoColors[car.promoTag] ?? "bg-secondary text-foreground border-border"}`}>
             {promoLabels[car.promoTag] ?? car.promoTag}
