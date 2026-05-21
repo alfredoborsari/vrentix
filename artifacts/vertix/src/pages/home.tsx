@@ -20,7 +20,7 @@ export default function Home() {
       <section className="relative pt-24 overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-primary/8 via-primary/3 to-transparent pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 items-center py-2 lg:py-4">
+          <div className="grid lg:grid-cols-2 gap-3 lg:gap-12 items-center py-2 lg:py-4">
             <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.1 } } }}>
               <motion.div custom={0} variants={fadeUp} className="inline-flex items-center px-5 py-2 rounded-full border border-primary/50 bg-primary/15 text-primary text-sm font-bold uppercase tracking-wider mb-5 shadow-md shadow-primary/20">
                 Noleggio a Lungo Termine
