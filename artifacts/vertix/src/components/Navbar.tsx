@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@assets/Progetto_senza_titolo_1779322666308.png";
+import logoV from "@assets/Progetto_senza_titolo_(1)_1779324827129.png";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -42,21 +43,26 @@ export default function Navbar() {
           transition={{ duration: 0.45, ease }}
         >
           <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
-            {/* Overflow-clip wrapper — narrows to show only the "V" when scrolled */}
-            <motion.div
-              style={{ overflow: "hidden" }}
-              animate={{ width: scrolled ? 40 : 220 }}
-              transition={{ duration: 0.45, ease }}
-            >
+            <div className="relative" style={{ height: scrolled ? 34 : 64, transition: "height 0.45s cubic-bezier(0.32,0.72,0,1)" }}>
+              {/* Full logo */}
               <motion.img
                 src={logo}
                 alt="Vrent — Vertix SRL"
-                animate={{ height: scrolled ? 34 : 64 }}
+                animate={{ opacity: scrolled ? 0 : 1, height: scrolled ? 34 : 64 }}
                 transition={{ duration: 0.45, ease }}
-                className="brightness-0 invert"
-                style={{ width: "auto", display: "block", minWidth: 0 }}
+                className="brightness-0 invert absolute top-0 left-0"
+                style={{ width: "auto", display: "block" }}
               />
-            </motion.div>
+              {/* V only */}
+              <motion.img
+                src={logoV}
+                alt="V"
+                animate={{ opacity: scrolled ? 1 : 0, height: scrolled ? 34 : 64 }}
+                transition={{ duration: 0.45, ease }}
+                className="brightness-0 invert absolute top-0 left-0"
+                style={{ width: "auto", display: "block" }}
+              />
+            </div>
           </Link>
 
           <button
