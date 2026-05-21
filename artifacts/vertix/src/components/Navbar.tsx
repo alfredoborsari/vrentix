@@ -20,7 +20,11 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/8 bg-background/60 backdrop-blur-2xl">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
         <Link href="/" className="flex items-center group">
-          <img src={logo} alt="Vrent — Vertix SRL" className="h-10 w-auto object-contain" />
+          <img
+            src={logo}
+            alt="Vrent — Vertix SRL"
+            className="h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_0_8px_rgba(37,99,235,0.35)]"
+          />
         </Link>
 
         <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
