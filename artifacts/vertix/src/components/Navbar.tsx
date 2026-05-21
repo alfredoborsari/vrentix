@@ -20,15 +20,6 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50">
         <div className="px-6 lg:px-8 h-24 flex items-center relative">
-          <button
-            className="p-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-foreground transition-all duration-200 hover:border-white/20"
-            onClick={() => setOpen(!open)}
-            data-testid="nav-mobile-toggle"
-            aria-label="Menu"
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
-
           <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center group" onClick={() => setOpen(false)}>
             <img
               src={logo}
@@ -36,6 +27,15 @@ export default function Navbar() {
               className="h-16 w-auto object-contain transition-all duration-300 group-hover:scale-105 brightness-0 invert drop-shadow-[0_0_18px_rgba(37,99,235,0.6)]"
             />
           </Link>
+
+          <button
+            className="ml-auto p-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-foreground transition-all duration-200 hover:border-white/20"
+            onClick={() => setOpen(!open)}
+            data-testid="nav-mobile-toggle"
+            aria-label="Menu"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </div>
       </header>
 
