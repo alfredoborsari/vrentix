@@ -43,24 +43,29 @@ export default function Navbar() {
           transition={{ duration: 0.45, ease }}
         >
           <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
-            <div className="relative" style={{ height: scrolled ? 34 : 64, transition: "height 0.45s cubic-bezier(0.32,0.72,0,1)" }}>
+            <div
+              className="relative overflow-hidden"
+              style={{
+                width: scrolled ? 34 : 200,
+                height: scrolled ? 34 : 64,
+                transition: "width 0.45s cubic-bezier(0.32,0.72,0,1), height 0.45s cubic-bezier(0.32,0.72,0,1)",
+              }}
+            >
               {/* Full logo */}
               <motion.img
                 src={logo}
                 alt="Vrent — Vertix SRL"
-                animate={{ opacity: scrolled ? 0 : 1, height: scrolled ? 34 : 64 }}
-                transition={{ duration: 0.45, ease }}
-                className="brightness-0 invert absolute top-0 left-0"
-                style={{ width: "auto", display: "block" }}
+                animate={{ opacity: scrolled ? 0 : 1 }}
+                transition={{ duration: 0.3, ease }}
+                className="brightness-0 invert absolute inset-0 w-full h-full object-contain object-left"
               />
               {/* V only */}
               <motion.img
                 src={logoV}
                 alt="V"
-                animate={{ opacity: scrolled ? 1 : 0, height: scrolled ? 34 : 64 }}
-                transition={{ duration: 0.45, ease }}
-                className="brightness-0 invert absolute top-0 left-0"
-                style={{ width: "auto", display: "block" }}
+                animate={{ opacity: scrolled ? 1 : 0 }}
+                transition={{ duration: 0.3, ease }}
+                className="brightness-0 invert absolute inset-0 w-full h-full object-contain object-left"
               />
             </div>
           </Link>
