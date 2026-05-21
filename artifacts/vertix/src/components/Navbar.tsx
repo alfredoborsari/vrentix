@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import logo from "@assets/logo_vrent.png";
 
@@ -17,80 +17,94 @@ export default function Navbar() {
   const [location] = useLocation();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/8 bg-background/60 backdrop-blur-2xl">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        <Link href="/" className="flex items-center group">
-          <img
-            src={logo}
-            alt="Vrent — Vertix SRL"
-            className="h-14 w-auto object-contain transition-all duration-300 group-hover:scale-110 drop-shadow-[0_0_14px_rgba(37,99,235,0.55)]"
-          />
-        </Link>
-
-        <nav className="hidden md:flex items-center gap-1" data-testid="nav-desktop">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${
-                location === link.href
-                  ? "text-primary bg-primary/10"
-                  : "text-muted-foreground hover:text-foreground hover:bg-white/5"
-              }`}
-              data-testid={`nav-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link
-            href="/contatti"
-            className="ml-4 px-5 py-2 bg-primary text-white text-sm font-bold uppercase tracking-wide rounded-full hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/25 transition-all duration-200"
-            data-testid="nav-cta"
-          >
-            Richiedi Preventivo
+    <>
+      <header className="fixed top-0 left-0 right-0 z-50 border-b border-white/8 bg-background/60 backdrop-blur-2xl">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
+          <Link href="/" className="flex items-center group" onClick={() => setOpen(false)}>
+            <img
+              src={logo}
+              alt="Vrent — Vertix SRL"
+              className="h-14 w-auto object-contain transition-all duration-300 group-hover:scale-110 drop-shadow-[0_0_14px_rgba(37,99,235,0.55)]"
+            />
           </Link>
-        </nav>
 
-        <button
-          className="md:hidden text-foreground p-2 rounded-full hover:bg-white/8 transition-colors"
-          onClick={() => setOpen(!open)}
-          data-testid="nav-mobile-toggle"
-        >
-          {open ? <X size={24} /> : <Menu size={24} />}
-        </button>
-      </div>
+          <button
+            className="p-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-foreground transition-all duration-200 hover:border-white/20"
+            onClick={() => setOpen(!open)}
+            data-testid="nav-mobile-toggle"
+            aria-label="Menu"
+          >
+            {open ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+      </header>
 
       <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="md:hidden border-t border-white/8 bg-background/80 backdrop-blur-2xl px-4 pb-4"
-            data-testid="nav-mobile-menu"
-          >
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={`block py-3 text-sm font-medium border-b border-white/5 ${
-                  location === link.href ? "text-primary" : "text-muted-foreground"
-                }`}
-                onClick={() => setOpen(false)}
-              >
-                {link.label}
-              </Link>
-            ))}
-            <Link
-              href="/contatti"
-              className="mt-4 block text-center px-5 py-3 bg-primary text-white text-sm font-bold uppercase tracking-wide rounded-full hover:bg-primary/90 transition-colors"
+          <>
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="fixed inset-0 z-40 bg-background/60 backdrop-blur-sm"
               onClick={() => setOpen(false)}
+            />
+
+            <motion.nav
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", stiffness: 300, damping: 30 }}
+              className="fixed top-0 right-0 bottom-0 z-50 w-72 bg-background/90 backdrop-blur-2xl border-l border-white/10 flex flex-col"
+              data-testid="nav-mobile-menu"
             >
-              Richiedi Preventivo
-            </Link>
-          </motion.div>
+              <div className="h-20 flex items-center justify-between px-6 border-b border-white/8">
+                <img
+                  src={logo}
+                  alt="Vrent — Vertix SRL"
+                  className="h-10 w-auto object-contain drop-shadow-[0_0_8px_rgba(37,99,235,0.4)]"
+                />
+                <button
+                  onClick={() => setOpen(false)}
+                  className="p-2 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-foreground transition-all duration-200"
+                >
+                  <X size={18} />
+                </button>
+              </div>
+
+              <div className="flex-1 px-6 py-8 flex flex-col gap-1">
+                {navLinks.map((link) => (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    data-testid={`nav-link-${link.label.toLowerCase().replace(/\s+/g, "-")}`}
+                    className={`px-4 py-3 rounded-xl text-base font-medium transition-all duration-200 ${
+                      location === link.href
+                        ? "text-primary bg-primary/10 border border-primary/20"
+                        : "text-muted-foreground hover:text-foreground hover:bg-white/5"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                ))}
+              </div>
+
+              <div className="px-6 pb-10">
+                <Link
+                  href="/contatti"
+                  onClick={() => setOpen(false)}
+                  data-testid="nav-cta"
+                  className="flex items-center justify-center gap-2 w-full py-3.5 bg-primary text-white font-bold uppercase tracking-wide text-sm rounded-full hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 transition-all duration-200"
+                >
+                  Richiedi Preventivo <ArrowRight size={14} />
+                </Link>
+              </div>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
