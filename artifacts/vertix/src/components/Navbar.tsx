@@ -20,7 +20,7 @@ export default function Navbar() {
     <>
       <header className="fixed top-0 left-0 right-0 z-50">
         <div className="px-6 lg:px-8 h-24 flex items-center relative">
-          <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center group" onClick={() => setOpen(false)}>
+          <Link href="/" className="flex items-center group" onClick={() => setOpen(false)}>
             <img
               src={logo}
               alt="Vrent — Vertix SRL"
