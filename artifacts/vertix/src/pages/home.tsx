@@ -22,7 +22,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center py-8 lg:py-12">
             <motion.div initial="hidden" animate="show" variants={{ show: { transition: { staggerChildren: 0.1 } } }}>
-              <motion.div custom={0} variants={fadeUp} className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/50 bg-primary/15 text-primary text-sm font-bold uppercase tracking-wider mb-6 shadow-md shadow-primary/20">
+              <motion.div custom={0} variants={fadeUp} className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-primary/50 bg-primary/15 text-primary text-sm font-bold uppercase tracking-wider mb-5 shadow-md shadow-primary/20">
                 <span className="w-2 h-2 bg-primary rounded-full" />
                 Noleggio a Lungo Termine
               </motion.div>
@@ -30,10 +30,10 @@ export default function Home() {
                 L'auto giusta,{" "}
                 <span className="text-primary">senza pensieri</span>
               </motion.h1>
-              <motion.p custom={2} variants={fadeUp} className="mt-6 text-lg text-muted-foreground leading-relaxed max-w-lg">
+              <motion.p custom={2} variants={fadeUp} className="mt-5 text-lg text-muted-foreground leading-relaxed max-w-lg">
                 Soluzioni di <span className="font-semibold text-foreground">noleggio a lungo termine</span> per <span className="font-semibold text-foreground">privati</span> e <span className="font-semibold text-foreground">professionisti</span>. Canone tutto incluso: assicurazione, manutenzione e soccorso stradale.
               </motion.p>
-              <motion.div custom={3} variants={fadeUp} className="mt-8 flex flex-col gap-3">
+              <motion.div custom={3} variants={fadeUp} className="mt-5 flex flex-col gap-3">
                 <Link
                   href="/catalogo"
                   className="flex items-center justify-center gap-2 px-6 py-3.5 bg-primary text-white font-bold uppercase tracking-wide text-sm rounded-full hover:bg-primary/90 hover:shadow-lg hover:shadow-primary/30 transition-all duration-200"
