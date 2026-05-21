@@ -84,6 +84,7 @@ export default function Footer() {
             <a href="#" className="hover:text-foreground transition-colors">Privacy Policy</a>
             <a href="#" className="hover:text-foreground transition-colors">Cookie Policy</a>
             <a href="#" className="hover:text-foreground transition-colors">Note Legali</a>
+            <a href="/sitemap.xml" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors">Sitemap</a>
           </div>
         </div>
       </div>
