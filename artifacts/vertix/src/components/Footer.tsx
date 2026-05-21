@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Phone, Mail, MapPin } from "lucide-react";
-import logo from "@assets/logo_vrent.png";
+import logo from "@assets/Progetto_senza_titolo_1779322666308.png";
 
 export default function Footer() {
   return (

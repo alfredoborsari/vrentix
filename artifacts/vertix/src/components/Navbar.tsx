@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
-import logo from "@assets/logo_vrent.png";
+import logo from "@assets/Progetto_senza_titolo_1779322666308.png";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -33,7 +33,7 @@ export default function Navbar() {
             <img
               src={logo}
               alt="Vrent — Vertix SRL"
-              className="h-16 w-auto object-contain transition-all duration-300 group-hover:scale-105 drop-shadow-[0_0_18px_rgba(37,99,235,0.6)]"
+              className="h-16 w-auto object-contain transition-all duration-300 group-hover:scale-105 brightness-0 invert drop-shadow-[0_0_18px_rgba(37,99,235,0.6)]"
             />
           </Link>
         </div>
@@ -63,7 +63,7 @@ export default function Navbar() {
                 <img
                   src={logo}
                   alt="Vrent — Vertix SRL"
-                  className="h-10 w-auto object-contain drop-shadow-[0_0_8px_rgba(37,99,235,0.4)]"
+                  className="h-10 w-auto object-contain brightness-0 invert drop-shadow-[0_0_8px_rgba(37,99,235,0.4)]"
                 />
                 <button
                   onClick={() => setOpen(false)}
