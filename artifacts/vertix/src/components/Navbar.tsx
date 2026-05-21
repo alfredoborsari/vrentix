@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -12,20 +12,51 @@ const navLinks = [
   { href: "/contatti", label: "Contatti" },
 ];
 
+const ease = [0.32, 0.72, 0, 1] as const;
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [location] = useLocation();
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50">
-        <div className="px-6 lg:px-8 h-24 flex items-center relative">
-          <Link href="/" className="flex items-center group" onClick={() => setOpen(false)}>
-            <img
-              src={logo}
-              alt="Vrent — Vertix SRL"
-              className="h-16 w-auto object-contain transition-all duration-300 group-hover:scale-105 brightness-0 invert drop-shadow-[0_0_18px_rgba(37,99,235,0.6)]"
-            />
+        {/* Glass bar — fades in on scroll */}
+        <motion.div
+          className="absolute inset-0 border-b border-white/8 bg-background/65 backdrop-blur-2xl pointer-events-none"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: scrolled ? 1 : 0 }}
+          transition={{ duration: 0.45, ease }}
+        />
+
+        <motion.div
+          className="px-6 lg:px-8 flex items-center relative"
+          animate={{ height: scrolled ? 58 : 96 }}
+          transition={{ duration: 0.45, ease }}
+        >
+          <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
+            {/* Overflow-clip wrapper — narrows to show only the "V" when scrolled */}
+            <motion.div
+              style={{ overflow: "hidden" }}
+              animate={{ width: scrolled ? 40 : 220 }}
+              transition={{ duration: 0.45, ease }}
+            >
+              <motion.img
+                src={logo}
+                alt="Vrent — Vertix SRL"
+                animate={{ height: scrolled ? 34 : 64 }}
+                transition={{ duration: 0.45, ease }}
+                className="brightness-0 invert"
+                style={{ width: "auto", display: "block", minWidth: 0 }}
+              />
+            </motion.div>
           </Link>
 
           <button
@@ -36,7 +67,7 @@ export default function Navbar() {
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
-        </div>
+        </motion.div>
       </header>
 
       <AnimatePresence>
