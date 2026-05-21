@@ -19,15 +19,7 @@ export default function Navbar() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-20 flex items-center justify-between">
-          <Link href="/" className="flex items-center group" onClick={() => setOpen(false)}>
-            <img
-              src={logo}
-              alt="Vrent — Vertix SRL"
-              className="h-14 w-auto object-contain transition-all duration-300 group-hover:scale-110 drop-shadow-[0_0_14px_rgba(37,99,235,0.55)]"
-            />
-          </Link>
-
+        <div className="px-6 lg:px-8 h-24 flex items-center relative">
           <button
             className="p-2.5 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 text-foreground transition-all duration-200 hover:border-white/20"
             onClick={() => setOpen(!open)}
@@ -36,6 +28,14 @@ export default function Navbar() {
           >
             {open ? <X size={20} /> : <Menu size={20} />}
           </button>
+
+          <Link href="/" className="absolute left-1/2 -translate-x-1/2 flex items-center group" onClick={() => setOpen(false)}>
+            <img
+              src={logo}
+              alt="Vrent — Vertix SRL"
+              className="h-16 w-auto object-contain transition-all duration-300 group-hover:scale-105 drop-shadow-[0_0_18px_rgba(37,99,235,0.6)]"
+            />
+          </Link>
         </div>
       </header>
 
