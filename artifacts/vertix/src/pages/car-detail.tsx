@@ -20,7 +20,7 @@ export default function CarDetail() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen pt-16 flex items-center justify-center">
+      <div className="min-h-screen pt-20 flex items-center justify-center">
         <div className="w-12 h-12 border-2 border-primary border-t-transparent rounded-full animate-spin" />
       </div>
     );
@@ -28,7 +28,7 @@ export default function CarDetail() {
 
   if (isError || !car) {
     return (
-      <div className="min-h-screen pt-16 flex flex-col items-center justify-center gap-4">
+      <div className="min-h-screen pt-20 flex flex-col items-center justify-center gap-4">
         <p className="text-lg text-muted-foreground">Auto non trovata.</p>
         <Link href="/catalogo" className="text-primary text-sm font-semibold hover:underline">
           Torna al catalogo
@@ -38,7 +38,7 @@ export default function CarDetail() {
   }
 
   return (
-    <div className="min-h-screen pt-16">
+    <div className="min-h-screen pt-20">
       {/* Breadcrumb */}
       <div className="border-b border-border bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">

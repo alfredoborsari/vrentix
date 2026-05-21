@@ -29,7 +29,7 @@ const values = [
 
 export default function ChiSiamo() {
   return (
-    <div className="min-h-screen pt-16">
+    <div className="min-h-screen pt-20">
       {/* Header */}
       <section className="border-b border-border bg-card py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
